@@ -1,3 +1,4 @@
+
 name: Daily Doc Commit Detector
 
 on:
@@ -14,17 +15,22 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
       - name: Detect and Display Commits
         uses: actions/github-script@v7
         with:
           script: |
             const commits = context.payload.commits || [];
 
-            core.notice("Commit detection triggered!");
+            core.notice("New commit detected!");
 
             core.info(`Repository: ${context.repo.owner}/${context.repo.repo}`);
             core.info(`Branch: ${context.ref}`);
-            core.info(`Total commits detected: ${commits.length}`);
+            core.info(`Total commits: ${commits.length}`);
 
             for (const commit of commits) {
               core.info("--------------------------------");
@@ -36,8 +42,21 @@ jobs:
             }
 
             if (commits.length === 0) {
-              core.notice("No commit details were provided in this push event.");
+              core.notice("No commit details available.");
             }
 
-      - name: Detection Successful
-        run: echo "Daily Doc commit detection completed successfully!"
+      - name: Git Commit and Push Commands
+        run: |
+          # Commands for manual Git terminal usage:
+          # git add .github/workflows/commit-detector.yml
+          # git commit -m "Add commit detection workflow"
+          # git push
+
+          echo "GitHub web commits and pushes changes automatically."
+
+      - name: Workflow Confirmation
+        run: |
+          echo "Daily Doc commit detection completed successfully."
+          echo "Repository: $GITHUB_REPOSITORY"
+          echo "Branch: $GITHUB_REF_NAME"
+          echo "Commit SHA: $GITHUB_SHA"
