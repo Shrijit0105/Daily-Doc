@@ -90,4 +90,8 @@ To gradually develop this repository into a comprehensive personal knowledge bas
 ---
 
 *Documenting what I learn, exploring what I don't know, and building knowledge one topic at a time.*
-![Commit Detection](https://github.com/Shrijit0105/Daily-Doc/actions/workflows/commit-detection.yml/badge.svg)
+## ⚙️ GitHub Actions
+
+![Commit Detector](https://github.com/Shrijit0105/Daily-Doc/actions/workflows/main.yml/badge.svg)
+
+Automated commit detection using GitHub Actions.
