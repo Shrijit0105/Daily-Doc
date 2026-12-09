@@ -1,10 +1,32 @@
 
+name: Daily Doc Commit Detector
+
+on:
+  push:
+    branches:
+      - "**"
+
+permissions:
+  contents: read
+
+jobs:
+  detect-commits:
+    name: Spider HUD Activity Dashboard
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
       - name: Generate Spider HUD Report
         uses: actions/github-script@v7
         with:
           script: |
             const commits = context.payload.commits || [];
             const { owner, repo } = context.repo;
+
             const repository = `${owner}/${repo}`;
             const branch = context.ref.replace("refs/heads/", "");
 
@@ -15,6 +37,14 @@
             let missionLog = "";
             let fileLog = "";
 
+            // Escape untrusted text before inserting it into Markdown/HTML.
+            const escapeText = (value) =>
+              String(value ?? "Unknown")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/\|/g, "&#124;");
+
             for (const [index, commit] of commits.entries()) {
               const addedFiles = commit.added || [];
               const modifiedFiles = commit.modified || [];
@@ -24,30 +54,37 @@
               modified += modifiedFiles.length;
               removed += removedFiles.length;
 
-              const message = commit.message.split("\n")[0];
+              const message = escapeText(
+                (commit.message || "No commit message").split("\n")[0]
+              );
+
+              const author = escapeText(commit.author?.name);
+              const timestamp = escapeText(commit.timestamp);
+              const shortSha = commit.id.substring(0, 7);
 
               missionLog += `
             <details>
             <summary>🔴 <strong>MISSION ${String(index + 1).padStart(3, "0")}</strong> | ${message}</summary>
 
-            - **Agent:** ${commit.author.name}
-            - **Commit ID:** \`${commit.id.substring(0, 7)}\`
-            - **Timestamp:** ${commit.timestamp}
+            - **Agent:** ${author}
+            - **Commit ID:** \`${shortSha}\`
+            - **Timestamp:** ${timestamp}
             - **Full SHA:** \`${commit.id}\`
 
             </details>
+
             `;
 
               for (const file of addedFiles) {
-                fileLog += `- 🟢 **ADDED** \`${file}\`\n`;
+                fileLog += `- 🟢 **ADDED** \`${escapeText(file)}\`\n`;
               }
 
               for (const file of modifiedFiles) {
-                fileLog += `- 🔵 **MODIFIED** \`${file}\`\n`;
+                fileLog += `- 🔵 **MODIFIED** \`${escapeText(file)}\`\n`;
               }
 
               for (const file of removedFiles) {
-                fileLog += `- 🔴 **DELETED** \`${file}\`\n`;
+                fileLog += `- 🔴 **DELETED** \`${escapeText(file)}\`\n`;
               }
             }
 
@@ -55,12 +92,6 @@
 
             const workflowUrl =
               `${context.serverUrl}/${repository}/actions/runs/${context.runId}`;
-
-            const safe = (value) => String(value)
-              .replace(/&/g, "&amp;")
-              .replace(/</g, "&lt;")
-              .replace(/>/g, "&gt;")
-              .replace(/\|/g, "&#124;");
 
             const summary = `
             # 🕷️ SPIDER // HUD
@@ -75,12 +106,12 @@
 
             | SYSTEM INFORMATION | CURRENT VALUE |
             |:---|:---|
-            | Repository | \`${safe(repository)}\` |
-            | Active Branch | \`${safe(branch)}\` |
+            | Repository | \`${escapeText(repository)}\` |
+            | Active Branch | \`${escapeText(branch)}\` |
             | Latest Push | \`${context.sha.substring(0, 7)}\` |
             | Commits Detected | **${commits.length}** |
             | Mission Status | 🟢 COMPLETED |
-            | [View Workflow Run](${workflowUrl}) | Open Dashboard |
+            | Workflow | [View Run](${workflowUrl}) |
 
             ---
 
@@ -120,7 +151,7 @@
 
             **🕷️ DAILY DEV LAB**
 
-            `DEVELOP • DEBUG • DEPLOY`
+            ` + "`DEVELOP • DEBUG • DEPLOY`" + `
 
             *Friendly neighbourhood developer. Building one commit at a time.*
 
@@ -135,3 +166,13 @@
             core.setOutput("added", added);
             core.setOutput("modified", modified);
             core.setOutput("removed", removed);
+
+      - name: Workflow Confirmation
+        run: |
+          echo "=================================="
+          echo "       SPIDER HUD ONLINE"
+          echo "=================================="
+          echo "Repository: $GITHUB_REPOSITORY"
+          echo "Branch: $GITHUB_REF_NAME"
+          echo "Commit SHA: $GITHUB_SHA"
+          echo "Status: SUCCESS"
