@@ -88,85 +88,19 @@ To gradually develop this repository into a comprehensive personal knowledge bas
 **Curiosity has no syllabus. Knowledge has no boundaries.**
 
 ---
+<p align="center">   <strong>DEVELOP • DEBUG • DEPLOY</strong><br>   A developer's journey, one commit at a time. </p>
 
-# 🕷️ DAILY DOC | SPIDER HUD
+<p align="center">   <img src="https://img.shields.io/badge/STATUS-ACTIVE-00C853?style=for-the-badge&logo=github" alt="Project Status">   <img src="https://img.shields.io/badge/POWERED%20BY-PYTHON-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">   <img src="https://img.shields.io/badge/AUTOMATION-GITHUB%20ACTIONS-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions"> </p>
 
-\<p align="center">   \<strong>DEVELOP • DEBUG • DEPLOY\</strong>   \<br>   A developer's journey, one commit at a time. \</p>
+🔴 MISSION CONTROL
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/STATUS-ACTIVE-00C853?style=for-the-badge&logo=github](https://img.shields.io/badge/STATUS-ACTIVE-00C853?style=for-the-badge\&logo=github)" alt="Project Status">   \<img src="[https://img.shields.io/badge/POWERED%20BY-PYTHON-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/POWERED%20BY-PYTHON-3776AB?style=for-the-badge\&logo=python\&logoColor=white)" alt="Python">   \<img src="[https://img.shields.io/badge/AUTOMATION-GITHUB%20ACTIONS-2088FF?style=for-the-badge&logo=githubactions&logoColor=white](https://img.shields.io/badge/AUTOMATION-GITHUB%20ACTIONS-2088FF?style=for-the-badge\&logo=githubactions\&logoColor=white)" alt="GitHub Actions"> \</p>
+<p align="center">   <strong>WORKFLOW STATUS</strong><br><br>   <img src="https://github.com/Shrijit0105/YOUR-REPOSITORY-NAME/actions/workflows/commit-detector.yml/badge.svg" alt="Commit Detector Status"> </p>
 
-## 🔴 MISSION CONTROL
-
-\<p align="center">   \<img src="[https://github.com/Shrijit0105/REPLACE_WITH_REPOSITORY_NAME/actions/workflows/commit-detector.yml/badge.svg](https://github.com/Shrijit0105/REPLACE_WITH_REPOSITORY_NAME/actions/workflows/commit-detector.yml/badge.svg)" alt="Daily Doc Commit Detector Status"> \</p>
-
-Welcome to **Daily Doc**, my personal knowledge and development repository.
+Welcome to Daily Doc, my personal knowledge and development repository.
 
 This repository documents my continuous learning journey through programming, software development, computer science, cloud computing, backend engineering and other technical fields.
 
-The goal is simple:
-
-**Learn something. Build something. Document something. Repeat.**
-
-## 🕸️ WHAT'S INSIDE?
-
-| Section             | Description                                         |
-| ------------------- | --------------------------------------------------- |
-| Python              | Programming concepts and practical projects         |
-| DSA                 | Data structures and algorithms                      |
-| Backend Development | APIs, databases and server-side concepts            |
-| Cloud Computing     | Cloud architecture, networking and security         |
-| Computer Science    | Core CS concepts and technical fundamentals         |
-| System Design       | Architecture, scalability and engineering decisions |
-
-## 📊 SPIDER HUD | AUTOMATED ACTIVITY TRACKER
-
-This repository uses GitHub Actions to monitor repository activity whenever changes are pushed.
-
-### Features
-
-- 🔴 Commit detection and tracking
-- 🟢 Added file monitoring
-- 🔵 Modified file monitoring
-- 🗑️ Deleted file monitoring
-- 🕸️ Branch information
-- 📋 Automated commit history
-- 📊 GitHub Actions workflow summary
-
-### How it works
-
-1. A new commit is pushed to the repository.
-2. GitHub Actions detects the push event.
-3. The workflow collects available commit information.
-4. Changed files are categorized.
-5. A Spider HUD activity report is generated.
-6. The report becomes available in the GitHub Actions Summary tab.
-
-**Workflow location:**
-
-`.github/workflows/commit-detector.yml`
-
-## 🎯 MY DEVELOPMENT OBJECTIVES
-
-- Strengthen programming fundamentals.
-- Improve problem-solving and logical thinking.
-- Build practical software projects.
-- Understand backend and cloud architecture.
-- Explore AI and machine learning.
-- Develop consistent engineering habits.
-
-## ⚡ THE DEVELOPMENT PHILOSOPHY
-
-> Don't just consume knowledge. Understand it, experiment with it, and build something with it.
-
-Every commit represents progress. Every bug is an opportunity to understand something better.
-
----
-
-\<p align="center">
-&#x20; \<strong>🕷️ FRIENDLY NEIGHBOURHOOD DEVELOPER\</strong>
-&#x20; \<br>
-&#x20; \<i>Building one commit at a time.\</i>
-\</p>
+Learn something. Build something. Document something. Repeat.
 
 
 Automated commit detection using GitHub Actions.
