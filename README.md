@@ -94,7 +94,7 @@ To gradually develop this repository into a comprehensive personal knowledge bas
 
 🔴 MISSION CONTROL
 
-<p align="center">   <strong>WORKFLOW STATUS</strong><br><br>   <img src="https://github.com/Shrijit0105/YOUR-REPOSITORY-NAME/actions/workflows/commit-detector.yml/badge.svg" alt="Commit Detector Status"> </p>
+<p align="center">   <strong>WORKFLOW STATUS</strong><br><br>   <img src="https://github.com/Shrijit0105/Daily-Doc/actions/workflows/commit-detector.yml/badge.svg" alt="Commit Detector Status"> </p>
 
 Welcome to Daily Doc, my personal knowledge and development repository.
 
